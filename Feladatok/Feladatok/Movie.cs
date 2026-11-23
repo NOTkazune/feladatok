@@ -17,5 +17,16 @@ namespace Collections
          *      - Director Directo
          * 
          */
+
+        public int Title { get; set; }
+        public int Length { get; set; }
+        public Director Directo { get; set; }
+
+        public Movie(int title, int length, Director directo)
+        {
+            Title = title;
+            Length = length;
+            Directo = directo;
+        }
     }
 }

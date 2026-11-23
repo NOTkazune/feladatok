@@ -1,4 +1,9 @@
-﻿ namespace Feladatok
+﻿using Collections;
+using System.ComponentModel.DataAnnotations;
+using System.IO;
+using System.Reflection;
+
+namespace Feladatok
 {
     internal class Program
     {
@@ -84,6 +89,75 @@
             {
                 Console.WriteLine(filmek);
             }
+
+            //----------------------------
+
+            //12-es feladat
+
+            Director jackson = new Director ("Jackson" );
+            Director kurosawa = new Director("Kurosawa");
+            Director scott = new Director("Scott");
+
+
+            Movie abc = new Movie("abc",123, jackson);
+            Movie abcd = new Movie("abcd", 230 , jackson);
+            Movie samurai = new Movie("samurai", 89, kurosawa);
+            Movie alien = new Movie("alien", 117, scott);
+            Movie runner = new Movie("runner", 117, scott);
+
+            //13.
+             Console.WriteLine(Movie);
+
+            //14
+            int counter2 = Movie.Count;
+            Console.WriteLine(counter2);
+
+            //15.
+            if (samurai == Movie)
+            {
+                Console.WriteLine("\n remove Samurai");
+                Movie.Remove(samurai);
+            }
+            Console.WriteLine(Movie);
+
+            //16
+            Console.WriteLine("insert movie");
+            Movie.Insert(5, "gatya", 220, "jesse");
+            Console.WriteLine(Movie);
+
+            //17
+
+            Console.WriteLine(Movie.title);
+            Console.WriteLine(Movie.Length);
+
+            //18
+            Console.WriteLine($"alien", "runner");
+
+            //19
+
+            Console.WriteLine("gatya");
+
+            //20
+            Console.WriteLine("indexof 3");
+            int index3 = Movie.IndexOf(3);
+
+            Console.WriteLine(index3);
+
+            //21
+            Console.WriteLine(Movie.Length.Average);
+
+            //oszinten nem tudom mit csinalok
+
+            //22
+            int titlelength = Title.Length;
+            Console.WriteLine(titlelength);
+
+            //23
+
+                
+
+
+
         }
     }
 }
