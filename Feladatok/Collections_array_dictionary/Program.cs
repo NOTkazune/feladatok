@@ -1,4 +1,6 @@
-﻿namespace Collections_array_dictionary
+﻿using System.Collections.Generic;
+
+namespace Collections_array_dictionary
 {
     internal class Program
     {
@@ -63,6 +65,50 @@
                 }
             }
             Console.WriteLine($"The heaviest dino amongts the bunch is.. *drumroll*..: {fatso.Name}, and their weight: {fatso.Weight}");
+
+            Dictionary<int, int> visitorCounts = new Dictionary<int, int>
+            {
+                [101] = 350,
+                [102] = 420,
+                [103] = 280,
+                [104] = 510,
+                [105] = 650
+            };
+
+            foreach (KeyValuePair<int, int> kv in visitorCounts)
+            {
+                int kekey = kv.Key; 
+                int valu = kv.Value;
+                Console.WriteLine($"The key: {kekey}, Number of visitors at the selected area(?): {valu}");
+            }
+
+            visitorCounts.Add(106, 500);
+            visitorCounts[102] =+ 100;
+
+            int visitorsall = visitorCounts.Values.Sum();
+
+            int maxkekey = 0;
+            int maxvalu = 0;
+
+            foreach (KeyValuePair<int, int> kv in visitorCounts)
+            {
+                if(kv.Value > maxvalu)
+                {
+                    maxvalu = kv.Value; 
+                    maxkekey = kv.Key;
+                }
+            }
+            Console.WriteLine($"The area with the highest number of visitors: {maxkekey}, with that 'highest' number being: {maxvalu}");
+
+            bool isthere = visitorCounts.ContainsKey(106);
+
+            if(isthere)
+            {
+                Console.WriteLine(visitorCounts[103]);
+                visitorCounts.Remove(103);
+            }
+
+
         }
     }
 }
