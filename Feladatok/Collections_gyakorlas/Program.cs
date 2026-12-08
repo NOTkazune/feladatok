@@ -12,7 +12,7 @@
             Gyumolcs banan = new Gyumolcs("banan", 0.8, "zöld", 45);
             Gyumolcs szilva = new Gyumolcs("szilva", 0.2, "piros", 100);
 
-            List<Gyumolcs> gyumolcsok = new List<Gyumolcs>() { alma, korte, narancs, banan, szilva};
+            List<Gyumolcs> gyumolcsok = new List<Gyumolcs>() { alma, korte, narancs, banan, szilva };
 
             #region Elso feladat - legnagyobb/legkisebb
             /*
@@ -21,7 +21,7 @@
              */
             Console.WriteLine("\nElső feladat");
 
-            foreach(Gyumolcs gyumolcs in gyumolcsok)
+            foreach (Gyumolcs gyumolcs in gyumolcsok)
             {
                 Console.WriteLine(gyumolcs.Nev);
             }
@@ -30,7 +30,7 @@
 
             foreach (Gyumolcs gy in gyumolcsok)
             {
-                if(gy.Suly > legnehezebbGyumolcs.Suly)
+                if (gy.Suly > legnehezebbGyumolcs.Suly)
                 {
                     legnehezebbGyumolcs = gy;
                 }
@@ -99,7 +99,7 @@
 
             int gyumolcsokszama = gyumolcsok.Count;
             double osszsuly = 0;
-            foreach(Gyumolcs gy in gyumolcsok)
+            foreach (Gyumolcs gy in gyumolcsok)
             {
                 osszsuly += gy.Suly;
             }
@@ -109,7 +109,7 @@
             //Math.Round(atlagsuly, 2);
 
             /*
-             * Írd ki a piros gyümölcsök átlag árát
+              Írd ki a piros gyümölcsök átlag árát
              */
             double pirossuly = 0;
             foreach (Gyumolcs gy in gyumolcsok)
@@ -123,7 +123,7 @@
 
 
             /*
-             * Írd ki azon gyümölcsök átlag súlyát, amik 1.0 súly alatt vannak
+              Írd ki azon gyümölcsök átlag súlyát, amik 1.0 súly alatt vannak
              */
 
             #endregion
@@ -131,27 +131,58 @@
             #region Harmadik feladat - beépített metódusok
 
             /*
-             * Hozz létre egy új gyümölcsöt
-             * Nézd meg, hogy benne van-e a gyümölcs listában - még nem szabad benne lennie
-             * Helyezd be a listában az utolsó előtti helyre
-             * Írd ki, mi van a 4-es indexű helyen a listában
+                Hozz létre egy új gyümölcsöt
+                Nézd meg, hogy benne van-e a gyümölcs listában - még nem szabad benne lennie
+                Helyezd be a listában az utolsó előtti helyre
+                Írd ki, mi van a 4-es indexű helyen a listában (neve)
+            */
+                Gyumolcs kiwi = new Gyumolcs("kiwi", 0.3, "zöld", 56);
+                bool kiwiBenneVane = gyumolcsok.Contains(kiwi);
+                Console.WriteLine($"Benne van-e a kiwi: {kiwiBenneVane}");
+
+
+                gyumolcsok.Insert(gyumolcsok.Count - 2, kiwi);
+                Console.WriteLine($"Negyedik index gyümölcs neve: {gyumolcsok[4].Nev}");
+
+
+            /*
+               Hozz létre egy új gyümölcsöt
+               Nézd meg, hogy benne van-e a gyümölcs listában - még nem szabad benne lennie
+               Helyezd be a listában az utolsó helyre
+               Írd ki, mi van a 0 indexű helyen a listában
+            */
+
+            /* 
+                Helyezd be az utolsó helyre a banánt (hogy 2 banán legyena listában)
+                Írd ki, hogy mi a banán indexe
+            */
+                    //IndexOf
+
+            /* 
+                Írd ki a listában lévő gyümölcsök nevét
+                Töröld ki a banánt a listából
+                Írd ki a listában lévő gyümölcsök nevét
+            */
+                    //Remove
+
+            /* 
+                 Add hozzá a banánt a listához
+                 Írd ki a listában lévő gyümölcsök nevét
+                 Töröld ki az utolsó indexen lévő gyümölcsöt a listából
+                 Írd ki a listában lévő gyümölcsök nevét
+            */
+                    //RemoveAt
+
+            /*
+                Hozz létre 2 új gyümölcsöt, hozz létre egy új listát és helyezd bele a 2  gyümölcsöt.
+                Nézd meg mindkét listában, hogy benne van-e az 'alma' - az újban benne kell lennie, a régiben nem
+                Helyezd az új listát a régi végére
+                Írd ki, mi van a az utolsó és utolsó előtti indexű helyen a régi listában
              */
 
             /*
-             * Hozz létre egy új gyümölcsöt
-             * Nézd meg, hogy benne van-e a gyümölcs listában - még nem szabad benne lennie
-             * Helyezd be a listában az utolsó helyre
-             * Írd ki, mi van a 0 indexű helyen a listában
-             */
-
-            /*
-             * Hozz létre 2 új gyümölcsöt, hozz létre egy új listát és helyezd bele a 2  gyümölcsöt.
-             * Nézd meg mindkét listában, hogy benne van-e az 'alma' - az újban benne kell lennie, a régiben nem
-             * Helyezd az új listát a régi végére
-             * Írd ki, mi van a az utolsó és utolsó előtti indexű helyen a régi listában
-             * 
-             * Helyezd az új listát a régi listába megint, de most úgy, hogy a 2-es indexről kezdődve illeszd be
-             */
+               Helyezd az új listát a régi listába megint, de most úgy, hogy a 2-es indexről kezdődve illeszd be
+            */
 
             #endregion
 
